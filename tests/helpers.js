@@ -65,7 +65,7 @@ async function savedTable(page, n) {
 // Questions listed in wrongAt get the right answer plus one.
 async function answerPad(page, count, { wrongAt = [] } = {}) {
   for (let i = 0; i < count; i++) {
-    const problem = page.locator(`.quiz[data-index="${i}"][data-state="ask"] .quiz-problem`);
+    const problem = page.locator(`.view.active .quiz[data-index="${i}"][data-state="ask"] .quiz-problem`);
     const answer = solve(await problem.textContent()) + (wrongAt.includes(i) ? 1 : 0);
     await page.keyboard.type(String(answer));
     await page.keyboard.press('Enter');
@@ -75,7 +75,7 @@ async function answerPad(page, count, { wrongAt = [] } = {}) {
 // Answers questions 0..count-1 of the running quiz by tapping a choice.
 async function answerChoices(page, count, { wrongAt = [] } = {}) {
   for (let i = 0; i < count; i++) {
-    const quiz = page.locator(`.quiz[data-index="${i}"][data-state="ask"]`);
+    const quiz = page.locator(`.view.active .quiz[data-index="${i}"][data-state="ask"]`);
     const answer = solve(await quiz.locator('.quiz-problem').textContent());
     const buttons = quiz.locator('.quiz-choices button');
     const values = (await buttons.allTextContents()).map(Number);

@@ -747,7 +747,7 @@ main {
 }
 @media (max-width: 720px) {
   .assistant-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .assistant-chat {
     padding: 14px;
