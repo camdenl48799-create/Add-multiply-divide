@@ -49,6 +49,16 @@ function makeProblem(op, range) {
   return { text: a + " " + sym + " " + b + " = ?", answer: ans };
 }
 
+/* ---------- Times-table facts ---------- */
+
+// One fact from a table: makeFact(7, 3) is "7 × 3" (or "3 × 7" when flipped).
+function makeFact(table, k, flip = false) {
+  return { table, k, answer: table * k, text: flip ? `${k} × ${table}` : `${table} × ${k}` };
+}
+function tableFacts(n) {
+  return Array.from({ length: 12 }, (_, i) => makeFact(n, i + 1));
+}
+
 /* ---------- Building page elements ---------- */
 
 // el("a", { class: "x", href: "#/", text: "Home" }, child, "more text")
@@ -263,6 +273,11 @@ function parseHash(hash) {
 }
 function go(path) {
   location.hash = "#/" + path;
+}
+// Like go(), but replaces the current address so Back does not return to it.
+function redirect(path) {
+  history.replaceState(null, "", "#/" + path);
+  renderRoute();
 }
 function renderRoute() {
   stopAll();
