@@ -1325,3 +1325,91 @@ main {
 .mistakes li {
   margin: 4px 0;
 }
+
+/* ---------- Table picker (speed test and worksheets) ---------- */
+.table-picker {
+  display: grid;
+  gap: 12px;
+}
+.chips {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+.chip {
+  padding: 12px 0;
+  font-size: 1.1rem;
+  background: #fff;
+  color: var(--muted);
+  border: 2px solid var(--line);
+}
+.chip[aria-pressed="true"] {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+.pick-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.panel-title {
+  margin: 0 0 12px;
+}
+
+/* ---------- Speed test ---------- */
+.speed-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 16px;
+  align-items: start;
+}
+.speed-side {
+  display: grid;
+  gap: 16px;
+}
+.best-box strong {
+  display: block;
+  font-size: 1.8rem;
+  letter-spacing: -1px;
+}
+.speed-history {
+  margin-top: 16px;
+}
+.speed-side .speed-history {
+  margin-top: 0;
+}
+.speed-history h3 {
+  margin-top: 0;
+}
+.history {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+.history th,
+.history td {
+  padding: 6px 4px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+.history th {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.new-best {
+  margin: 0;
+  color: #a87700;
+  font-size: 1.2rem;
+  font-weight: 1000;
+}
+@media (max-width: 760px) {
+  .speed-layout {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 420px) {
+  .chips {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

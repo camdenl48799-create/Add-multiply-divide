@@ -113,6 +113,82 @@ function el(tag, props = {}, ...children) {
   return node;
 }
 
+// Buttons for choosing tables 1-12, plus "All", "Starter" and "Clear".
+// onChange(tables) gets the chosen tables, smallest first.
+function tablePicker(selected, onChange) {
+  let chosen = new Set(selected);
+  const chips = [];
+  const paint = () => chips.forEach((chip, i) => chip.setAttribute("aria-pressed", String(chosen.has(i + 1))));
+  const update = () => {
+    paint();
+    onChange([...chosen].sort((a, b) => a - b));
+  };
+  for (let n = 1; n <= 12; n++)
+    chips.push(
+      el("button", {
+        type: "button",
+        class: "chip",
+        "data-table": n,
+        text: n + "×",
+        "aria-label": `${n} times table`,
+        onclick: () => {
+          if (chosen.has(n)) chosen.delete(n);
+          else chosen.add(n);
+          update();
+        },
+      }),
+    );
+  const pick = (name, label, list) =>
+    el("button", {
+      type: "button",
+      class: "soft small",
+      "data-pick": name,
+      text: label,
+      onclick: () => {
+        chosen = new Set(list);
+        update();
+      },
+    });
+  paint();
+  return el(
+    "div",
+    { class: "table-picker" },
+    el("div", { class: "chips", role: "group", "aria-label": "Tables" }, chips),
+    el(
+      "div",
+      { class: "pick-row" },
+      pick("all", "All tables", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]),
+      pick("starter", "Starter tables", STARTER_TABLES),
+      pick("none", "Clear", []),
+    ),
+  );
+}
+
+// "All tables", "Starter tables" or "3×, 4×"
+function tablesLabel(tables) {
+  const list = Array.isArray(tables) ? tables : [];
+  if (list.length === 12) return "All tables";
+  if (list.length === STARTER_TABLES.length && STARTER_TABLES.every((n) => list.includes(n)))
+    return "Starter tables";
+  return list.map((n) => n + "×").join(", ");
+}
+
+/* ---------- Dates (saved as "2026-12-19") ---------- */
+
+function todayISO() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+function formatDate(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+  if (!m) return "";
+  return new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString(undefined, {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+}
+
 /* ---------- Answer statistics (saved as "amd-progress") ---------- */
 
 const safeLoad = () => {
