@@ -60,3 +60,18 @@ test('best score and last results are saved', async (t) => {
   assert.equal(speed.best, Math.max(first, second));
   assert.deepEqual(errors, []);
 });
+
+test('broken saved results do not break the speed test or trophies', async (t) => {
+  const saved = {
+    speed: { best: 50, history: [null, 'oops', { date: '2026-12-01', tables: [2], points: 50, correct: 5 }] },
+  };
+  const { page, errors, close } = await openSite('#/speed', {
+    storage: { 'amd-tables-v1': JSON.stringify(saved) },
+  });
+  t.after(close);
+  await page.locator('#speedPage .start-btn').waitFor();
+  assert.equal(await page.locator('#speedPage .history tbody tr').count(), 1);
+  await page.evaluate(() => (location.hash = '#/trophies'));
+  await page.locator('#trophiesPage .trophy-row').first().waitFor();
+  assert.deepEqual(errors, []);
+});

@@ -167,3 +167,29 @@ test('leaving a quiz stops its timers', async (t) => {
   assert.equal(await page.evaluate(() => activeTimerCount()), 0);
   assert.deepEqual(errors, []);
 });
+
+test('Enter still follows links during a typed quiz', async (t) => {
+  const { page, errors, close } = await openSite('#/table/2/6');
+  t.after(close);
+  await page.click('#stepPanel .start-btn');
+  await page.locator('.view.active .quiz[data-state="ask"]').waitFor();
+  await page.focus('nav a[data-nav="speed"]');
+  await page.keyboard.press('Enter');
+  await page.locator('#speed.view.active').waitFor();
+  assert.deepEqual(errors, []);
+});
+
+test('Enter after tapping the pad checks the answer once', async (t) => {
+  const { page, errors, close } = await openSite('#/table/2/6');
+  t.after(close);
+  await page.click('#stepPanel .start-btn');
+  const first = page.locator('.view.active .quiz[data-index="0"][data-state="ask"]');
+  const answer = String(solve(await first.locator('.quiz-problem').textContent()));
+  for (const digit of answer) await page.click(`.pad [data-key="${digit}"]`);
+  await page.keyboard.press('Enter');
+  await page.locator('.view.active .quiz[data-index="1"][data-state="ask"]').waitFor();
+  const stats = await stored(page, 'amd-progress');
+  assert.equal(stats.solved, 1);
+  assert.equal(stats.correct, 1);
+  assert.deepEqual(errors, []);
+});

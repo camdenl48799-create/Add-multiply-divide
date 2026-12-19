@@ -215,7 +215,10 @@ function runQuiz(container, opts) {
 
   if (input === "pad")
     setKeyHandler((e) => {
-      if (e.target instanceof Element && e.target.closest("input, textarea, select")) return;
+      const target = e.target instanceof Element ? e.target : null;
+      if (target && target.closest("input, textarea, select")) return;
+      // Enter on a link or button (other than the number pad) keeps doing its normal job.
+      if (e.key === "Enter" && target && target.closest("a, button") && !target.closest(".pad")) return;
       if (/^\d$/.test(e.key)) pressKey(e.key);
       else if (e.key === "Backspace" || e.key === "Enter") {
         e.preventDefault();

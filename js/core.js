@@ -265,7 +265,9 @@ function loadProgress() {
     diplomas: { starter: record(diplomas.starter), master: record(diplomas.master) },
     speed: {
       best: Number.isFinite(speed.best) ? speed.best : 0,
-      history: Array.isArray(speed.history) ? speed.history.slice(0, 5) : [],
+      history: Array.isArray(speed.history)
+        ? speed.history.filter((entry) => entry && typeof entry === "object").slice(0, 5)
+        : [],
       lastTables: validTables(speed.lastTables) ? speed.lastTables : [...STARTER_TABLES],
     },
   };
