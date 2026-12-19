@@ -470,10 +470,8 @@ function renderTableTest(panel, n) {
       totalSeconds: 180,
       onFinish: (result) => tableTestDone(n, area, result),
     });
-  area.append(
-    t.test ? el("p", { class: "muted", text: `Your best so far: ${TIER_NAMES[t.test]} (${t.testBest} of 20)` }) : null,
-    el("button", { class: "primary start-btn", type: "button", text: "Start the test", onclick: start }),
-  );
+  if (t.test) area.append(el("p", { class: "muted", text: `Your best so far: ${TIER_NAMES[t.test]} (${t.testBest} of 20)` }));
+  area.append(el("button", { class: "primary start-btn", type: "button", text: "Start the test", onclick: start }));
   panel.append(area);
 }
 

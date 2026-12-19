@@ -86,6 +86,14 @@ test('step 5: 3 wrong answers means no medal', async (t) => {
   assert.deepEqual(errors, []);
 });
 
+test('step 6 before any test shows no stray text', async (t) => {
+  const { page, errors, close } = await openSite('#/table/9/6');
+  t.after(close);
+  await page.locator('#stepPanel .start-btn').waitFor();
+  assert.doesNotMatch(await page.locator('#stepPanel').textContent(), /null|undefined/);
+  assert.deepEqual(errors, []);
+});
+
 test('step 6: 20 right answers earn gold', async (t) => {
   const { page, errors, close } = await openSite('#/table/9/6');
   t.after(close);

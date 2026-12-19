@@ -135,8 +135,9 @@ function showSpeedResult(result, tables) {
         el("button", { class: "soft", type: "button", text: "Change tables", onclick: renderSpeed }),
       ),
     ),
-    speedHistory(),
   );
+  const history = speedHistory();
+  if (history) $("#speedPage").append(history);
 }
 
 route("speed", "speed", renderSpeed);
