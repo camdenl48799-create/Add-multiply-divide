@@ -1413,3 +1413,200 @@ main {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
+
+/* ---------- Diplomas ---------- */
+.diploma-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.diploma-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+.diploma-card h3 {
+  margin: 4px 0 0;
+  font-size: 1.4rem;
+}
+.diploma-card p {
+  margin: 0;
+}
+.diploma-card.earned {
+  border-color: #f0d36b;
+  background: linear-gradient(160deg, #fff, #fffbea);
+}
+.diploma-card .start-btn {
+  margin-top: auto;
+}
+.diploma-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  background: #fff6d6;
+  font-size: 2.2rem;
+}
+.rules {
+  margin: 4px 0 10px;
+  padding-left: 20px;
+  font-weight: 700;
+}
+.rules li {
+  margin: 2px 0;
+}
+.earned-note {
+  margin-bottom: 8px !important;
+  color: #126e4b;
+  font-weight: 800;
+}
+.earned-note a {
+  color: var(--primary2);
+}
+.diploma-tip {
+  margin-top: 16px;
+}
+.name-label {
+  display: block;
+  margin: 14px 0 6px;
+  font-weight: 800;
+}
+.name-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.name-row input {
+  flex: 1 1 200px;
+  max-width: 280px;
+  padding: 12px 14px;
+  border: 1px solid #d9d7eb;
+  border-radius: 12px;
+  font-size: 1.2rem;
+}
+.name-error {
+  min-height: 1.4em;
+  font-weight: 800;
+}
+.certificate {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 14px;
+  border: 3px solid var(--primary);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: var(--shadow);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.cert-inner {
+  padding: clamp(20px, 5vw, 44px) clamp(14px, 4vw, 40px);
+  border: 2px dashed #cbbcff;
+  border-radius: 12px;
+  background: radial-gradient(circle at top, #f4f0ff, #fff 60%);
+  text-align: center;
+}
+.cert-kicker {
+  margin: 0;
+  color: var(--primary);
+  font-size: 0.8rem;
+  font-weight: 900;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+.cert-title {
+  margin: 6px 0 14px;
+  font-size: clamp(2rem, 7vw, 3.2rem);
+  letter-spacing: -1.5px;
+}
+.cert-line {
+  margin: 6px 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+.cert-name {
+  display: inline-block;
+  max-width: 100%;
+  margin: 4px 0;
+  padding: 0 20px;
+  border-bottom: 2px solid #e4e1f3;
+  color: var(--primary2);
+  font-family: "Brush Script MT", "Segoe Script", "Comic Sans MS", cursive;
+  font-size: clamp(2.2rem, 9vw, 3.6rem);
+  overflow-wrap: anywhere;
+}
+.cert-tables {
+  margin: 10px 0 0;
+  font-weight: 800;
+}
+.cert-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 26px;
+}
+.cert-foot > div {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.cert-foot small {
+  color: var(--muted);
+}
+.cert-seal {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: grid !important;
+  place-items: center;
+  background: radial-gradient(circle, #ffd54a, #f0b400);
+  box-shadow: 0 0 0 5px #fff3c4;
+  color: #fff;
+  font-size: 2rem;
+}
+.cert-actions {
+  justify-content: center;
+}
+@media (max-width: 760px) {
+  .diploma-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 420px) {
+  .cert-seal {
+    width: 56px;
+    height: 56px;
+    font-size: 1.6rem;
+  }
+}
+
+/* ---------- Printing: only the page content, no menu or buttons ---------- */
+@media print {
+  .site-header,
+  .footer,
+  .no-print,
+  .toast-pop {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+  main {
+    max-width: none;
+    padding: 0;
+  }
+  .panel,
+  .stat,
+  .tile,
+  .certificate {
+    box-shadow: none;
+  }
+  .certificate {
+    break-inside: avoid;
+  }
+}
