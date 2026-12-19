@@ -55,4 +55,33 @@ function stored(page, key) {
   return page.evaluate((k) => JSON.parse(localStorage.getItem(k) || 'null'), key);
 }
 
-module.exports = { SITE, openSite, solve, stored };
+// Saved medals for table n, or a fresh record when nothing is saved yet.
+async function savedTable(page, n) {
+  const saved = await stored(page, 'amd-tables-v1');
+  return saved ? saved.tables[n] : { steps: [false, false, false, false, false], test: 0, testBest: 0 };
+}
+
+// Answers questions 0..count-1 of the running quiz by typing on the keyboard.
+// Questions listed in wrongAt get the right answer plus one.
+async function answerPad(page, count, { wrongAt = [] } = {}) {
+  for (let i = 0; i < count; i++) {
+    const problem = page.locator(`.quiz[data-index="${i}"][data-state="ask"] .quiz-problem`);
+    const answer = solve(await problem.textContent()) + (wrongAt.includes(i) ? 1 : 0);
+    await page.keyboard.type(String(answer));
+    await page.keyboard.press('Enter');
+  }
+}
+
+// Answers questions 0..count-1 of the running quiz by tapping a choice.
+async function answerChoices(page, count, { wrongAt = [] } = {}) {
+  for (let i = 0; i < count; i++) {
+    const quiz = page.locator(`.quiz[data-index="${i}"][data-state="ask"]`);
+    const answer = solve(await quiz.locator('.quiz-problem').textContent());
+    const buttons = quiz.locator('.quiz-choices button');
+    const values = (await buttons.allTextContents()).map(Number);
+    const pick = wrongAt.includes(i) ? values.findIndex((v) => v !== answer) : values.indexOf(answer);
+    await buttons.nth(pick).click();
+  }
+}
+
+module.exports = { SITE, openSite, solve, stored, savedTable, answerPad, answerChoices };

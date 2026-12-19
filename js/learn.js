@@ -167,8 +167,8 @@ const STEP_RENDERERS = [
   (panel, n) => renderFillSheet(panel, n, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], 2),
   renderMatch,
   (panel, n) => renderFillSheet(panel, n, shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]), 4),
-  () => {},
-  () => {},
+  renderQuickPick,
+  renderTableTest,
 ];
 
 function renderStep(n, step) {
@@ -421,6 +421,89 @@ function renderMatch(panel, n) {
 
   drawRound();
   panel.append(status, board);
+}
+
+/* Step 5: 12 multiple-choice questions, 10 seconds each. */
+function renderQuickPick(panel, n) {
+  const area = el("div", { class: "quiz-area" });
+  const start = () =>
+    runQuiz(area, {
+      questions: shuffle(tableFacts(n)),
+      input: "choices",
+      perQuestionSeconds: 10,
+      onFinish: (result) => {
+        const passed = result.correct >= 10;
+        area.replaceChildren(
+          el(
+            "div",
+            { class: "result" },
+            el("p", { class: "result-big " + (passed ? "good" : "bad"), text: `${result.correct} of 12 right` }),
+            el("p", { text: passed ? "Brilliant! That earns the medal." : "Get 10 or more right for the medal." }),
+            mistakesList(result.answers),
+            el(
+              "div",
+              { class: "step-actions" },
+              el("button", {
+                class: passed ? "soft" : "primary",
+                type: "button",
+                text: "Try again",
+                onclick: () => renderStep(n, 5),
+              }),
+            ),
+          ),
+        );
+        if (passed) finishStep(n, 5);
+      },
+    });
+  area.append(el("button", { class: "primary start-btn", type: "button", text: "Start", onclick: start }));
+  panel.append(area);
+}
+
+/* Step 6: the table test, 20 typed answers in 3 minutes, for a bronze, silver or gold medal. */
+function renderTableTest(panel, n) {
+  const area = el("div", { class: "quiz-area" });
+  const t = tableProgress(n);
+  const start = () =>
+    runQuiz(area, {
+      questions: pickQuestions([n], 20, { flip: true }),
+      input: "pad",
+      totalSeconds: 180,
+      onFinish: (result) => tableTestDone(n, area, result),
+    });
+  area.append(
+    t.test ? el("p", { class: "muted", text: `Your best so far: ${TIER_NAMES[t.test]} (${t.testBest} of 20)` }) : null,
+    el("button", { class: "primary start-btn", type: "button", text: "Start the test", onclick: start }),
+  );
+  panel.append(area);
+}
+
+function tableTestDone(n, area, result) {
+  const { tier, improved } = awardTest(n, result.correct);
+  if (tier && improved) toast(`🏅 ${TIER_NAMES[tier]} medal for the ${n} times table!`);
+  refreshTableHead(n, 6);
+  const next = LEARNING_ORDER.find((m) => m !== n && medalCount(m) < 6);
+  area.replaceChildren(
+    el(
+      "div",
+      { class: "result" },
+      el("div", { class: "result-medal " + TIERS[tier], "aria-hidden": "true", text: tier ? "★" : "↻" }),
+      el("p", { class: "result-big", text: tier ? `${TIER_NAMES[tier]} medal!` : "Keep practising" }),
+      el("p", {
+        text: `${result.correct} of 20 right` + (result.reason === "time" ? ". The time ran out." : "."),
+      }),
+      mistakesList(result.answers),
+      el(
+        "div",
+        { class: "step-actions" },
+        el("button", { class: "primary", type: "button", text: "Try again", onclick: () => renderStep(n, 6) }),
+        el("a", {
+          class: "button soft",
+          href: next ? `#/table/${next}` : "#/diploma",
+          text: next ? `Next: the ${next} times table →` : "Go for your diploma →",
+        }),
+      ),
+    ),
+  );
 }
 
 route("table", "table", renderTable);

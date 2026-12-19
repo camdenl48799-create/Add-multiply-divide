@@ -59,6 +59,38 @@ function tableFacts(n) {
   return Array.from({ length: 12 }, (_, i) => makeFact(n, i + 1));
 }
 
+// True when table × k is the same sum as `fact` (in either order).
+function sameFact(fact, table, k) {
+  return (fact.table === table && fact.k === k) || (fact.table === k && fact.k === table);
+}
+
+// Picks `count` questions from the given tables. Each table has a shuffled
+// bag of multipliers 1-12, so every multiplier comes up before any repeats.
+// Tables take turns, and the same sum never comes twice in a row.
+function pickQuestions(tables, count, { flip = false } = {}) {
+  const bags = new Map(tables.map((t) => [t, []]));
+  const out = [];
+  let turns = [];
+  while (out.length < count) {
+    if (!turns.length) turns = shuffle(tables);
+    const table = turns.shift();
+    if (!bags.get(table).length) bags.set(table, shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]));
+    const bag = bags.get(table);
+    let k = bag.pop();
+    const prev = out[out.length - 1];
+    if (prev && sameFact(prev, table, k)) {
+      const i = bag.findIndex((other) => !sameFact(prev, table, other));
+      if (i !== -1) {
+        const other = bag.splice(i, 1)[0];
+        bag.unshift(k);
+        k = other;
+      }
+    }
+    out.push(makeFact(table, k, flip && Math.random() < 0.5));
+  }
+  return out;
+}
+
 /* ---------- Building page elements ---------- */
 
 // el("a", { class: "x", href: "#/", text: "Home" }, child, "more text")
@@ -123,6 +155,7 @@ function recordAnswer(ok) {
 const PROGRESS_KEY = "amd-tables-v1";
 const STARTER_TABLES = [1, 2, 3, 4, 5, 10];
 const TIERS = ["", "bronze", "silver", "gold"];
+const TIER_NAMES = ["", "Bronze", "Silver", "Gold"];
 
 // Reads saved progress. Anything missing or broken falls back to a fresh start.
 function loadProgress() {
@@ -189,6 +222,20 @@ function awardStep(n, step) {
   t.steps[step - 1] = true;
   saveProgress();
   return true;
+}
+// Table test medal for a score out of 20: 3 gold, 2 silver, 1 bronze, 0 none.
+function testTier(score) {
+  return score >= 20 ? 3 : score >= 18 ? 2 : score >= 15 ? 1 : 0;
+}
+// Saves a table test score, keeping the best medal and best score.
+function awardTest(n, score) {
+  const t = tableProgress(n);
+  const tier = testTier(score);
+  const improved = tier > t.test;
+  if (improved) t.test = tier;
+  if (score > t.testBest) t.testBest = score;
+  saveProgress();
+  return { tier, improved };
 }
 function renderMedalTotal() {
   const node = $("#medalTotal");
