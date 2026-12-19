@@ -1,11 +1,5 @@
-function showView(name) {
-  $$(".view").forEach((v) => v.classList.toggle("active", v.id === name));
-  $$("[data-view]").forEach((b) =>
-    b.classList.toggle("active", b.dataset.view === name),
-  );
-  if (name === "chart") renderChart();
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
+// Starts the site: draws the chart, then opens the page named in the address bar.
+
 function renderChart() {
   let n = Number($("#chartSize").value || 12),
     g = $("#chartGrid");
@@ -22,16 +16,7 @@ function renderChart() {
 }
 $("#chartSize").addEventListener("change", renderChart);
 $("#printChart").addEventListener("click", () => window.print());
-document.addEventListener("click", (e) => {
-  let v = e.target.closest("[data-view]");
-  if (v) showView(v.dataset.view);
-  let g = e.target.closest("[data-go]");
-  if (g) showView(g.dataset.go);
-  let m = e.target.closest("[data-mode]");
-  if (m) goPractice(m.dataset.mode);
-  let game = e.target.closest("[data-game]");
-  if (game) goGame(game.dataset.game);
-});
+route("chart", "chart", renderChart);
+
 renderStats();
-renderChart();
-newQuestion();
+startRouter();

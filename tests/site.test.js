@@ -14,6 +14,7 @@ test('practice counts a right answer', async (t) => {
   const { page, errors, close } = await openSite();
   t.after(close);
   await page.click('nav >> text=Practice');
+  await page.locator('#practice.view.active').waitFor();
   const text = await page.locator('#problem').textContent();
   await page.fill('#answer', String(solve(text)));
   await page.press('#answer', 'Enter');

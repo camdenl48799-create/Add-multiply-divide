@@ -223,3 +223,5 @@ document.addEventListener("click", (e) => {
     $("#aiForm").requestSubmit();
   }
 });
+
+route("assistant", "assistant", () => {});

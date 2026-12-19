@@ -1,73 +1,401 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#6d4aff">
-<title>Add, Multiply & Divide</title>
-<link rel="stylesheet" href="css/styles.css">
-</head>
-<body>
-<header><div class="nav"><div class="brand"><div class="logo">÷</div><span>Add, Multiply & Divide</span></div><nav class="navlinks" aria-label="Main navigation"><button class="active" data-view="home">Home</button><button data-view="practice">Practice</button><button data-view="games">Games</button><button data-view="assistant">AllInMath AI</button><button data-view="chart">Math chart</button></nav></div></header>
-<main>
-<section id="home" class="view active">
-<div class="hero"><div class="eyebrow">Your math playground</div><h1>Math skills.<br>Level up.</h1><p>Practice addition, multiplication, and division with quick challenges, brain games, and a little friendly competition against the clock.</p><div class="hero-actions"><button class="primary" data-go="practice">Start practicing →</button><button class="hero-secondary" data-go="games">Play a game</button></div></div>
-<div class="stats"><div class="stat"><strong id="statSolved">0</strong><span>Questions answered</span></div><div class="stat"><strong id="statAccuracy">—</strong><span>Accuracy</span></div><div class="stat"><strong id="statStreak">0 🔥</strong><span>Best streak</span></div></div>
-<div class="section-head"><div><h2>Pick your mission</h2><p>Choose a skill and get started.</p></div></div>
-<div class="cards">
-<button class="tile" data-mode="addition"><span class="emoji">➕</span><h3>Addition</h3><p>Build confidence with sums.</p><span class="arrow">Practice now →</span></button>
-<button class="tile" data-mode="multiplication"><span class="emoji">✖️</span><h3>Multiplication</h3><p>Get faster with times tables.</p><span class="arrow">Practice now →</span></button>
-<button class="tile" data-mode="division"><span class="emoji">➗</span><h3>Division</h3><p>Find the missing number.</p><span class="arrow">Practice now →</span></button>
-</div>
-<div class="section-head"><div><h2>Game zone</h2><p>Learn while you play.</p></div><button class="soft" data-go="games">All games →</button></div>
-<div class="cards">
-<button class="tile" data-game="quiz"><span class="emoji">⚡</span><h3>Speed quiz</h3><p>Answer as many as you can in 60 seconds.</p><span class="arrow">Play →</span></button>
-<button class="tile" data-game="memory"><span class="emoji">🧠</span><h3>Number match</h3><p>Match each problem with its answer.</p><span class="arrow">Play →</span></button>
-<button class="tile" data-game="escape"><span class="emoji">🚪</span><h3>3×3 Speed Escape</h3><p>Solve the math locks and find the exit.</p><span class="arrow">Play →</span></button>
-</div>
-</section>
-<section id="practice" class="view">
-<div class="section-head"><div><h2>Practice lab</h2><p>Choose your operation and keep your streak going.</p></div><span class="pill">Personal progress saves on this device</span></div>
-<div class="practice-layout">
-<div class="panel"><div class="field-row"><div class="field"><label for="operation">Operation</label><select id="operation"><option value="addition">Addition +</option><option value="multiplication">Multiplication ×</option><option value="division">Division ÷</option><option value="mixed">Mixed operations</option></select></div><div class="field"><label for="difficulty">Number range</label><select id="difficulty"><option value="10">Up to 10</option><option value="12" selected>Up to 12</option><option value="20">Up to 20</option><option value="50">Up to 50</option><option value="100">Up to 100</option></select></div></div>
-<div class="progress"><span id="practiceProgress"></span></div><div class="game-top"><span class="muted" id="questionCount">Question 1</span><span class="pill" id="streakPill">0 streak 🔥</span></div>
-<div class="problem" id="problem">7 × 8 = ?</div><form id="answerForm" class="center"><input id="answer" class="answer-input" type="number" inputmode="numeric" autocomplete="off" aria-label="Your answer" required><button class="primary" type="submit">Check answer ↵</button><div class="feedback" id="feedback" aria-live="polite"></div><button class="soft small" type="button" id="skip">Skip question</button></form></div>
-<div class="panel"><h3>Quick tips ✨</h3><p class="muted">Take your time at first. Speed comes with practice.</p><div class="toast">💡 For division, every question has a whole-number answer.</div><h3>Session stats</h3><p>Correct: <strong id="sessionCorrect">0</strong></p><p>Attempted: <strong id="sessionAttempted">0</strong></p><p>Current streak: <strong id="currentStreak">0</strong></p><button class="soft" id="resetSession">Reset session</button></div>
-</div></section>
-<section id="games" class="view">
-<div class="section-head"><div><h2>Game zone 🎮</h2><p>Choose a challenge. Every game works right here in your browser.</p></div></div>
-<div class="cards">
-<button class="tile" data-game="quiz"><span class="emoji">⚡</span><h3>60-second speed quiz</h3><p>Race the clock and beat your score.</p><span class="arrow">Play game →</span></button>
-<button class="tile" data-game="memory"><span class="emoji">🧠</span><h3>Number match</h3><p>Flip cards and pair problems with answers.</p><span class="arrow">Play game →</span></button>
-<button class="tile" data-game="escape"><span class="emoji">🚪</span><h3>3×3 Speed Escape</h3><p>Answer each math lock to reach the exit.</p><span class="arrow">Play game →</span></button>
-<button class="tile" data-game="balloon"><span class="emoji">🎈</span><h3>Balloon pop</h3><p>Pop the balloon with the correct answer.</p><span class="arrow">Play game →</span></button>
-<button class="tile" data-game="tables"><span class="emoji">🔢</span><h3>Times-table sprint</h3><p>Practice multiplication facts from 1 to 12.</p><span class="arrow">Play game →</span></button>
-<button class="tile" data-go="chart"><span class="emoji">📊</span><h3>Math chart</h3><p>Explore a multiplication table.</p><span class="arrow">Open chart →</span></button>
-</div>
-<div id="gameArea" class="panel hide" style="margin-top:20px"><div class="game-top"><div><span class="pill" id="gamePill">GAME</span><h2 id="gameTitle" style="margin:8px 0 0">Game</h2></div><button class="soft small" id="closeGame">Back to games</button></div><div id="gameContent"></div></div>
-</section>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#6d4aff" />
+    <title>Add, Multiply &amp; Divide</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="nav">
+        <a class="brand" href="#/"><span class="logo">×</span><span>Add, Multiply &amp; Divide</span></a>
+        <a class="medal-total" id="medalTotal" href="#/trophies" title="Your medals">🏅 0</a>
+      </div>
+      <nav class="navlinks" aria-label="Main navigation">
+        <a href="#/" data-nav="home">Tables</a>
+        <a href="#/speed" data-nav="speed">Speed test</a>
+        <a href="#/diploma" data-nav="diploma">Diplomas</a>
+        <a href="#/games" data-nav="games">Games</a>
+        <a href="#/practice" data-nav="practice">Practice</a>
+        <a href="#/worksheets" data-nav="worksheets">Worksheets</a>
+        <a href="#/chart" data-nav="chart">Chart</a>
+        <a href="#/assistant" data-nav="assistant">AllInMath</a>
+        <a href="#/trophies" data-nav="trophies">Trophies</a>
+      </nav>
+    </header>
 
-<section id="assistant" class="view">
-<div class="section-head"><div><h2>🤖 AllInMath</h2><p>Your built-in math helper. Ask a question, get steps, and practice right here.</p></div><span class="pill">Works offline · No API key</span></div>
-<div class="assistant-layout">
-<div class="panel assistant-chat">
-<div class="assistant-welcome"><div class="assistant-avatar">∑</div><div><h3 style="margin:0">Hi! I'm AllInMath.</h3><p class="muted" style="margin:3px 0 0">I can explain arithmetic, show worked steps, and make practice questions.</p></div></div>
-<div id="aiMessages" class="ai-messages" aria-live="polite"><div class="ai-message bot"><b>AllInMath</b><p>Try asking “What is 24 × 6?” or “How do I divide 84 by 7?” I’ll break it down step by step.</p></div></div>
-<form id="aiForm" class="ai-form"><label class="sr-only" for="aiInput">Ask AllInMath a math question</label><input id="aiInput" placeholder="Ask a math question…" autocomplete="off" required><button class="primary" type="submit">Ask</button></form>
-<div class="quick-prompts"><button class="soft small" data-ai-prompt="What is 24 × 6?">24 × 6</button><button class="soft small" data-ai-prompt="How do I divide 84 by 7?">84 ÷ 7</button><button class="soft small" data-ai-prompt="Explain multiplication">Explain multiplication</button><button class="soft small" data-ai-prompt="Give me a practice question">Practice question</button></div>
-<p class="muted" style="font-size:.82rem;margin:12px 0 0">This first version uses a built-in math solver and explanations locally in your browser. It does not send your questions anywhere.</p>
-</div>
-<aside class="panel assistant-side"><h3 style="margin-top:0">What I can help with</h3><ul><li>Addition and subtraction</li><li>Multiplication and times tables</li><li>Division and remainders</li><li>Worked arithmetic steps</li><li>Quick practice questions</li></ul><div class="toast">Tip: include the numbers and operation in your question for the clearest answer.</div></aside>
-</div>
-</section>
-<section id="chart" class="view">
-<div class="section-head"><div><h2>Multiplication chart</h2><p>Explore times tables from 1 to 12.</p></div><button class="soft" id="printChart">Print chart</button></div>
-<div class="panel"><div class="field-row"><div class="field"><label for="chartSize">Chart size</label><select id="chartSize"><option value="10">1 to 10</option><option value="12" selected>1 to 12</option></select></div></div><div id="chartGrid" class="chart-grid" style="margin-top:16px"></div></div>
-</section>
-</main><footer class="footer">Made for curious minds ✨ · Your progress stays in this browser.</footer>
-<script src="js/core.js"></script>
-<script src="js/practice.js"></script>
-<script src="js/games.js"></script>
-<script src="js/assistant.js"></script>
-<script src="js/main.js"></script>
-</body></html>
+    <main>
+      <section id="home" class="view">
+        <div class="hero">
+          <div class="eyebrow">Times tables, step by step</div>
+          <h1>Learn every table.<br />Earn every medal.</h1>
+          <p>
+            Pick a table and work through six short steps. Every step you finish earns a medal. Then race the
+            speed test and go for your diploma.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" id="continueLink" href="#/table/1">Start with the 1 times table →</a>
+            <a class="button hero-secondary" href="#/speed">Take the speed test</a>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong id="statMedals">0</strong><span>Medals (of 72)</span></div>
+          <div class="stat"><strong id="statSolved">0</strong><span>Questions answered</span></div>
+          <div class="stat"><strong id="statAccuracy">—</strong><span>Accuracy</span></div>
+          <div class="stat"><strong id="statStreak">0 🔥</strong><span>Best streak</span></div>
+        </div>
+
+        <div class="section-head">
+          <div>
+            <h2>Choose a times table</h2>
+            <p>Start with the Starter tables. Each dot is a medal, and the star is your table test.</p>
+          </div>
+        </div>
+        <div class="table-grid" id="tableCards"></div>
+
+        <div class="section-head">
+          <div>
+            <h2>Challenges</h2>
+            <p>Show what you know.</p>
+          </div>
+        </div>
+        <div class="cards four">
+          <a class="tile" href="#/speed">
+            <span class="emoji">⚡</span>
+            <h3>Speed test</h3>
+            <p>Pick your tables and beat the clock.</p>
+            <span class="arrow">Start →</span>
+          </a>
+          <a class="tile" href="#/diploma">
+            <span class="emoji">🎓</span>
+            <h3>Diplomas</h3>
+            <p>Get every answer right and print your diploma.</p>
+            <span class="arrow">Go for it →</span>
+          </a>
+          <a class="tile" href="#/trophies">
+            <span class="emoji">🏆</span>
+            <h3>Trophies</h3>
+            <p>See every medal you have earned.</p>
+            <span class="arrow">Open →</span>
+          </a>
+          <a class="tile" href="#/worksheets">
+            <span class="emoji">🖨️</span>
+            <h3>Worksheets</h3>
+            <p>Make a sheet to practise on paper.</p>
+            <span class="arrow">Make one →</span>
+          </a>
+        </div>
+
+        <div class="section-head">
+          <div>
+            <h2>More practice</h2>
+            <p>Adding, multiplying and dividing.</p>
+          </div>
+        </div>
+        <div class="cards">
+          <a class="tile" href="#/practice/addition">
+            <span class="emoji">➕</span>
+            <h3>Addition</h3>
+            <p>Build confidence with sums.</p>
+            <span class="arrow">Practice now →</span>
+          </a>
+          <a class="tile" href="#/practice/multiplication">
+            <span class="emoji">✖️</span>
+            <h3>Multiplication</h3>
+            <p>Mixed facts from every table.</p>
+            <span class="arrow">Practice now →</span>
+          </a>
+          <a class="tile" href="#/practice/division">
+            <span class="emoji">➗</span>
+            <h3>Division</h3>
+            <p>Find the missing number.</p>
+            <span class="arrow">Practice now →</span>
+          </a>
+        </div>
+
+        <div class="section-head">
+          <div>
+            <h2>Game zone</h2>
+            <p>Learn while you play.</p>
+          </div>
+          <a class="button soft" href="#/games">All games →</a>
+        </div>
+        <div class="cards">
+          <a class="tile" href="#/games/quiz">
+            <span class="emoji">⚡</span>
+            <h3>Speed quiz</h3>
+            <p>Answer as many as you can in 60 seconds.</p>
+            <span class="arrow">Play →</span>
+          </a>
+          <a class="tile" href="#/games/memory">
+            <span class="emoji">🧠</span>
+            <h3>Number match</h3>
+            <p>Match each problem with its answer.</p>
+            <span class="arrow">Play →</span>
+          </a>
+          <a class="tile" href="#/games/escape">
+            <span class="emoji">🚪</span>
+            <h3>3×3 Speed Escape</h3>
+            <p>Solve the math locks and find the exit.</p>
+            <span class="arrow">Play →</span>
+          </a>
+        </div>
+      </section>
+
+      <section id="table" class="view"><div id="tablePage"></div></section>
+
+      <section id="speed" class="view">
+        <div class="section-head">
+          <div>
+            <h2>Speed test ⚡</h2>
+            <p>Pick your tables. You get 10 seconds for each question, and faster answers score more points.</p>
+          </div>
+        </div>
+        <div id="speedPage"></div>
+      </section>
+
+      <section id="diploma" class="view">
+        <div class="section-head">
+          <div>
+            <h2>Diplomas 🎓</h2>
+            <p>Answer every question right before the time runs out, then print your diploma.</p>
+          </div>
+        </div>
+        <div id="diplomaPage"></div>
+      </section>
+
+      <section id="trophies" class="view">
+        <div class="section-head">
+          <div>
+            <h2>Trophies 🏆</h2>
+            <p>Every medal and diploma you have earned on this device.</p>
+          </div>
+        </div>
+        <div id="trophiesPage"></div>
+      </section>
+
+      <section id="worksheets" class="view">
+        <div class="section-head">
+          <div>
+            <h2>Worksheets 🖨️</h2>
+            <p>Choose your tables, make a worksheet and print it.</p>
+          </div>
+        </div>
+        <div id="worksheetsPage"></div>
+      </section>
+
+      <section id="practice" class="view">
+        <div class="section-head">
+          <div>
+            <h2>Practice lab</h2>
+            <p>Choose your operation and keep your streak going.</p>
+          </div>
+          <span class="pill">Personal progress saves on this device</span>
+        </div>
+        <div class="practice-layout">
+          <div class="panel">
+            <div class="field-row">
+              <div class="field">
+                <label for="operation">Operation</label>
+                <select id="operation">
+                  <option value="addition">Addition +</option>
+                  <option value="multiplication">Multiplication ×</option>
+                  <option value="division">Division ÷</option>
+                  <option value="mixed">Mixed operations</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="difficulty">Number range</label>
+                <select id="difficulty">
+                  <option value="10">Up to 10</option>
+                  <option value="12" selected>Up to 12</option>
+                  <option value="20">Up to 20</option>
+                  <option value="50">Up to 50</option>
+                  <option value="100">Up to 100</option>
+                </select>
+              </div>
+            </div>
+            <div class="progress"><span id="practiceProgress"></span></div>
+            <div class="game-top">
+              <span class="muted" id="questionCount">Question 1</span>
+              <span class="pill" id="streakPill">0 streak 🔥</span>
+            </div>
+            <div class="problem" id="problem">7 × 8 = ?</div>
+            <form id="answerForm" class="center">
+              <input
+                id="answer"
+                class="answer-input"
+                type="number"
+                inputmode="numeric"
+                autocomplete="off"
+                aria-label="Your answer"
+                required
+              />
+              <button class="primary" type="submit">Check answer ↵</button>
+              <div class="feedback" id="feedback" aria-live="polite"></div>
+              <button class="soft small" type="button" id="skip">Skip question</button>
+            </form>
+          </div>
+          <div class="panel">
+            <h3>Quick tips ✨</h3>
+            <p class="muted">Take your time at first. Speed comes with practice.</p>
+            <div class="toast">💡 For division, every question has a whole-number answer.</div>
+            <h3>Session stats</h3>
+            <p>Correct: <strong id="sessionCorrect">0</strong></p>
+            <p>Attempted: <strong id="sessionAttempted">0</strong></p>
+            <p>Current streak: <strong id="currentStreak">0</strong></p>
+            <button class="soft" id="resetSession">Reset session</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="games" class="view">
+        <div class="section-head">
+          <div>
+            <h2>Game zone 🎮</h2>
+            <p>Choose a challenge. Every game works right here in your browser.</p>
+          </div>
+        </div>
+        <div class="cards">
+          <a class="tile" href="#/games/quiz">
+            <span class="emoji">⚡</span>
+            <h3>60-second speed quiz</h3>
+            <p>Race the clock and beat your score.</p>
+            <span class="arrow">Play game →</span>
+          </a>
+          <a class="tile" href="#/games/memory">
+            <span class="emoji">🧠</span>
+            <h3>Number match</h3>
+            <p>Flip cards and pair problems with answers.</p>
+            <span class="arrow">Play game →</span>
+          </a>
+          <a class="tile" href="#/games/escape">
+            <span class="emoji">🚪</span>
+            <h3>3×3 Speed Escape</h3>
+            <p>Answer each math lock to reach the exit.</p>
+            <span class="arrow">Play game →</span>
+          </a>
+          <a class="tile" href="#/games/balloon">
+            <span class="emoji">🎈</span>
+            <h3>Balloon pop</h3>
+            <p>Pop the balloon with the correct answer.</p>
+            <span class="arrow">Play game →</span>
+          </a>
+          <a class="tile" href="#/games/tables">
+            <span class="emoji">🔢</span>
+            <h3>Times-table sprint</h3>
+            <p>Practice multiplication facts from 1 to 12.</p>
+            <span class="arrow">Play game →</span>
+          </a>
+          <a class="tile" href="#/chart">
+            <span class="emoji">📊</span>
+            <h3>Math chart</h3>
+            <p>Explore a multiplication table.</p>
+            <span class="arrow">Open chart →</span>
+          </a>
+        </div>
+        <div id="gameArea" class="panel hide" style="margin-top: 20px">
+          <div class="game-top">
+            <div>
+              <span class="pill" id="gamePill">GAME</span>
+              <h2 id="gameTitle" style="margin: 8px 0 0">Game</h2>
+            </div>
+            <a class="button soft small" id="closeGame" href="#/games">Back to games</a>
+          </div>
+          <div id="gameContent"></div>
+        </div>
+      </section>
+
+      <section id="assistant" class="view">
+        <div class="section-head">
+          <div>
+            <h2>🤖 AllInMath</h2>
+            <p>Your built-in math helper. Ask a question, get steps, and practice right here.</p>
+          </div>
+          <span class="pill">Works offline · No API key</span>
+        </div>
+        <div class="assistant-layout">
+          <div class="panel assistant-chat">
+            <div class="assistant-welcome">
+              <div class="assistant-avatar">∑</div>
+              <div>
+                <h3 style="margin: 0">Hi! I'm AllInMath.</h3>
+                <p class="muted" style="margin: 3px 0 0">
+                  I can explain arithmetic, show worked steps, and make practice questions.
+                </p>
+              </div>
+            </div>
+            <div id="aiMessages" class="ai-messages" aria-live="polite">
+              <div class="ai-message bot">
+                <b>AllInMath</b>
+                <p>Try asking “What is 24 × 6?” or “How do I divide 84 by 7?” I’ll break it down step by step.</p>
+              </div>
+            </div>
+            <form id="aiForm" class="ai-form">
+              <label class="sr-only" for="aiInput">Ask AllInMath a math question</label>
+              <input id="aiInput" placeholder="Ask a math question…" autocomplete="off" required />
+              <button class="primary" type="submit">Ask</button>
+            </form>
+            <div class="quick-prompts">
+              <button class="soft small" data-ai-prompt="What is 24 × 6?">24 × 6</button>
+              <button class="soft small" data-ai-prompt="How do I divide 84 by 7?">84 ÷ 7</button>
+              <button class="soft small" data-ai-prompt="Explain multiplication">Explain multiplication</button>
+              <button class="soft small" data-ai-prompt="Give me a practice question">Practice question</button>
+            </div>
+            <p class="muted" style="font-size: 0.82rem; margin: 12px 0 0">
+              This first version uses a built-in math solver and explanations locally in your browser. It does not
+              send your questions anywhere.
+            </p>
+          </div>
+          <aside class="panel assistant-side">
+            <h3 style="margin-top: 0">What I can help with</h3>
+            <ul>
+              <li>Addition and subtraction</li>
+              <li>Multiplication and times tables</li>
+              <li>Division and remainders</li>
+              <li>Worked arithmetic steps</li>
+              <li>Quick practice questions</li>
+            </ul>
+            <div class="toast">Tip: include the numbers and operation in your question for the clearest answer.</div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="chart" class="view">
+        <div class="section-head">
+          <div>
+            <h2>Multiplication chart</h2>
+            <p>Explore times tables from 1 to 12.</p>
+          </div>
+          <button class="soft no-print" id="printChart">Print chart</button>
+        </div>
+        <div class="panel">
+          <div class="field-row no-print">
+            <div class="field">
+              <label for="chartSize">Chart size</label>
+              <select id="chartSize">
+                <option value="10">1 to 10</option>
+                <option value="12" selected>1 to 12</option>
+              </select>
+            </div>
+          </div>
+          <div id="chartGrid" class="chart-grid" style="margin-top: 16px"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">Made for curious minds ✨ · Your progress stays in this browser.</footer>
+    <div id="toastPop" class="toast-pop" role="status" aria-live="polite"></div>
+
+    <script src="js/core.js"></script>
+    <script src="js/learn.js"></script>
+    <script src="js/challenges.js"></script>
+    <script src="js/extras.js"></script>
+    <script src="js/practice.js"></script>
+    <script src="js/games.js"></script>
+    <script src="js/assistant.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

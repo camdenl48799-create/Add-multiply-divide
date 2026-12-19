@@ -1,11 +1,6 @@
+// The practice lab for adding, multiplying and dividing.
 let session = { correct: 0, attempted: 0, streak: 0 };
 let question = { answer: 0, asked: 0 };
-function goPractice(mode) {
-  showView("practice");
-  if (mode) $("#operation").value = mode;
-  newQuestion();
-  $("#answer").focus({ preventScroll: true });
-}
 function newQuestion() {
   let q = makeProblem($("#operation").value, Number($("#difficulty").value));
   question.answer = q.answer;
@@ -40,7 +35,7 @@ $("#answerForm").addEventListener("submit", (e) => {
   $("#currentStreak").textContent = session.streak;
   $("#streakPill").textContent = session.streak + " streak 🔥";
   save();
-  setTimeout(newQuestion, 850);
+  later(newQuestion, 850);
 });
 $("#skip").addEventListener("click", newQuestion);
 $("#resetSession").addEventListener("click", () => {
@@ -49,5 +44,11 @@ $("#resetSession").addEventListener("click", () => {
     (id, i) => ($("#" + id).textContent = 0),
   );
   question.asked = 0;
+  newQuestion();
+});
+
+const PRACTICE_MODES = ["addition", "multiplication", "division", "mixed"];
+route("practice", "practice", (mode) => {
+  if (PRACTICE_MODES.includes(mode)) $("#operation").value = mode;
   newQuestion();
 });

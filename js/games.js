@@ -1,24 +1,16 @@
+// The five games. Their timers are stopped whenever the page changes.
 let gameTimer = null;
-function goGame(game) {
-  showView("games");
-  $("#gameArea").classList.remove("hide");
-  startGame(game);
-  setTimeout(
-    () => $("#gameArea").scrollIntoView({ behavior: "smooth", block: "start" }),
-    50,
-  );
-}
+const GAME_TITLES = {
+  quiz: "60-second speed quiz",
+  memory: "Number match",
+  escape: "3×3 Speed Escape",
+  balloon: "Balloon pop",
+  tables: "Times-table sprint",
+};
 function startGame(kind) {
-  clearInterval(gameTimer);
+  stopTimer(gameTimer);
   $("#gameContent").innerHTML = "";
-  let titles = {
-    quiz: "60-second speed quiz",
-    memory: "Number match",
-    escape: "3×3 Speed Escape",
-    balloon: "Balloon pop",
-    tables: "Times-table sprint",
-  };
-  $("#gameTitle").textContent = titles[kind] || "Game";
+  $("#gameTitle").textContent = GAME_TITLES[kind] || "Game";
   $("#gamePill").textContent = kind.toUpperCase();
   if (kind === "quiz") quizGame();
   if (kind === "memory") memoryGame();
@@ -65,7 +57,7 @@ function quizGame() {
   }
   function end() {
     ended = true;
-    clearInterval(gameTimer);
+    stopTimer(gameTimer);
     $("#gProblem").textContent = "Time is up!";
     $("#gChoices").innerHTML =
       '<div class="toast" style="grid-column:1/-1">You scored ' +
@@ -77,14 +69,14 @@ function quizGame() {
     save();
   }
   function restart() {
-    clearInterval(gameTimer);
+    stopTimer(gameTimer);
     score = 0;
     left = 60;
     ended = false;
     $("#gScore").textContent = 0;
     $("#gTime").textContent = 60;
     ask();
-    gameTimer = setInterval(() => {
+    gameTimer = every(() => {
       left--;
       $("#gTime").textContent = left;
       if (left <= 0) end();
@@ -146,7 +138,7 @@ function memoryGame() {
             save();
           }
         } else
-          setTimeout(() => {
+          later(() => {
             open.forEach((x) => {
               x.b.classList.remove("revealed");
               x.b.textContent = "?";
@@ -204,7 +196,7 @@ function escapeGame() {
   function finish(win) {
     if (ended) return;
     ended = true;
-    clearInterval(gameTimer);
+    stopTimer(gameTimer);
     $("#eFeedback").textContent = win
       ? "ESCAPED! 🎉 You made it out!"
       : "Time up! Tap restart and try another route.";
@@ -216,7 +208,7 @@ function escapeGame() {
     }
   }
   function restart() {
-    clearInterval(gameTimer);
+    stopTimer(gameTimer);
     player = 0;
     steps = 0;
     left = 45;
@@ -228,7 +220,7 @@ function escapeGame() {
       "Pick a direction below, then solve the lock.";
     draw();
     newLock();
-    gameTimer = setInterval(() => {
+    gameTimer = every(() => {
       left--;
       $("#eTime").textContent = left;
       if (left <= 0) finish(false);
@@ -333,7 +325,7 @@ function balloonGame() {
             $("#bFeedback").className = "feedback bad";
           }
           $("#bScore").textContent = score;
-          setTimeout(ask, 550);
+          later(ask, 550);
         };
         $("#balloons").appendChild(b);
       });
@@ -391,12 +383,18 @@ function tablesGame() {
       $("#tFeedback").className = "feedback bad";
     }
     $("#tScore").textContent = score;
-    setTimeout(ask, 600);
+    later(ask, 600);
   };
   $("#restartTables").onclick = restart;
   restart();
 }
-$("#closeGame").onclick = () => {
-  $("#gameArea").classList.add("hide");
-  clearInterval(gameTimer);
-};
+
+route("games", "games", (game) => {
+  if (!GAME_TITLES[game]) {
+    $("#gameArea").classList.add("hide");
+    return;
+  }
+  $("#gameArea").classList.remove("hide");
+  startGame(game);
+  later(() => $("#gameArea").scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+});
